@@ -1,0 +1,26 @@
+{
+  "name": "ha-radar-card",
+  "version": "1.0.0",
+  "description": "Presence radar card for Home Assistant (LD2450 of ESPHome): the room from above, the people in it and the detection zones drawn on the plan.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-radar-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-radar-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/radar-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots/stills.mjs && node scripts/screenshots/animations.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.66.1"
+  }
+}

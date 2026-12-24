@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0 - 2026-12-24
+
+### Features
+
+- First version: `custom:radar-card` and `custom:radar-mini-card`, for the LD2450 of ESPHome, found by itself
+- The room from above with up to three people as they move, their trail, their speed and their distance, in metres or in feet
+- The three zones of the radar drawn on the plan with a finger, the mouse or the keyboard
+- The day of each zone: since when, how long and at what hours it was occupied, or how many times people went through it
+- Names, icons and furniture of your own
+- Illustrated living room header that follows the room, by day and by night
