@@ -1,6 +1,6 @@
 {
   "name": "ha-radar-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Presence radar card for Home Assistant (LD2450 of ESPHome): the room from above, the people in it and the detection zones drawn on the plan.",
   "repository": {
     "type": "git",

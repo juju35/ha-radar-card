@@ -349,18 +349,23 @@ const leaves = [[0, 0, 0.62], [-0.42, -0.38, 0.4], [0.42, 0.34, 0.4]].map(([a, b
     this._saving = true;
     this._error = null;
     this._redraw();
+    // Kept aside: the card may leave the page, and forget the drawing, before the last corner is written.
+    const edit = this._edit;
     let ok = true;
-    for (const z of this._zones.filter((q) => q.editable)) {
-      const r = this._edit.rects[z.n] ?? { x1: 0, y1: 0, x2: 0, y2: 0 };
-      for (const k of ["x1", "y1", "x2", "y2"]) {
-        const st = this._hass.states?.[z.ids[k]];
-        const value = toEntity(st, r[k]);
-        if (!ok || !st || Number(st.state) === value) continue;
-        ok = await this._call("number", "set_value", { entity_id: z.ids[k], value });
+    try {
+      for (const z of this._zones.filter((q) => q.editable)) {
+        const r = edit.rects[z.n] ?? { x1: 0, y1: 0, x2: 0, y2: 0 };
+        for (const k of ["x1", "y1", "x2", "y2"]) {
+          const st = this._hass.states?.[z.ids[k]];
+          const value = toEntity(st, r[k]);
+          if (!ok || !st || Number(st.state) === value) continue;
+          ok = await this._call("number", "set_value", { entity_id: z.ids[k], value });
+        }
       }
+    } finally {
+      this._saving = false;
     }
-    this._saving = false;
-    if (ok) this._edit = null;
+    if (ok && this._edit === edit) this._edit = null;
     this._redraw();
   }
 

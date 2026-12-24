@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-24
+
+### Fixes
+
+- The zones drawn are saved whole when the view is left at once; only the first corner was, and they could not be saved again before the page was reloaded
+
 ## 1.0.0 - 2026-12-24
 
 ### Features
