@@ -186,6 +186,19 @@ test("drawing: only what changed is written, a removed zone goes back to zero, c
   assert.equal(el._edit, null);
 });
 
+test("drawing: the zones are saved whole when the card leaves the page meanwhile", async () => {
+  const hass = mockHass();
+  const el = card(mc.RadarCard, NAMES, hass);
+  render(el);
+  click(el, "edit");
+  el._edit.rects[1] = null;
+  const saved = el._save();
+  el.disconnectedCallback();
+  await saved;
+  assert.equal(hass.calls.length, 4);
+  assert.equal(el._saving, false);
+});
+
 test("drawing: a refusal is told, and what was drawn stays", async () => {
   const hass = mockHass();
   hass.callService = async () => Promise.reject(new Error("read only"));
