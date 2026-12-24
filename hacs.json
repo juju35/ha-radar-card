@@ -1,0 +1,7 @@
+{
+  "name": "Radar Card",
+  "render_readme": true,
+  "content_in_root": false,
+  "filename": "radar-card.js",
+  "homeassistant": "2026.11.0"
+}
