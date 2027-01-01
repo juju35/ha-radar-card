@@ -201,6 +201,7 @@ language: en
 | `zone_1_icon`, `zone_2_icon`, `zone_3_icon` | both | from the name | An icon of your own |
 | `furniture` | both | — | **YAML only.** A list of `type` (`sofa`, `bed`, `door`, `plant`, `round`, or nothing for a rectangle), `x`, `y` (its centre), `width` and `depth`, in metres. A sofa has its back at the bottom of the plan, or at the top with `back: top` |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 | `language` | both | Auto | Force language: `en`, `fr`, `de`, `es`, `sr`, `sr-Latn`, `it`, `nl`, `pt`, `pl`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv` or `el` |

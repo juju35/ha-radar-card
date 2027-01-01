@@ -5,7 +5,7 @@ import { lang, t } from "./helpers.js";
 import { radarsOf } from "./radar-data.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_plan", "show_zones", "edit_zones", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_plan", "show_zones", "edit_zones", "illustration", "animations", "zoom"];
 export const DEFAULTS = { illustration_theme: "auto", mirror: false };
 // The name of a field: a text of the card, those of the zones with their number.
 const labelOf = (hass, config, name) => {
@@ -36,7 +36,7 @@ export class RadarCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "show_plan", "show_zones", "edit_zones", "mirror", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "show_plan", "show_zones", "edit_zones", "mirror", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     const devices = this._hass.devices || {};
     const radars = [...radarsOf(this._hass).keys()].map((id) => ({ value: id, label: devices[id]?.name_by_user || devices[id]?.name || id }));
