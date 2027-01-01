@@ -100,6 +100,7 @@ number:
 
 </details>
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
